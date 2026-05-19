@@ -1,0 +1,448 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{indentfirst}
+
+\geometry{
+    left=25mm,
+    right=15mm,
+    top=20mm,
+    bottom=20mm
+}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Лабораторная работа №2}}\\[0.3cm]
+    {\large Тригонометрические ряды Фурье}\\[0.5cm]
+
+    Математический анализ, 4 семестр\\
+    Вариант 8
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{flushright}
+Студент группы М3232\\
+Инютин Святослав 
+\end{flushright}
+
+\vspace{0.5cm}
+
+\section*{Цель работы}
+
+Познакомиться с тригонометрическими рядами Фурье, научиться строить общий ряд Фурье, ряд Фурье по косинусам и ряд Фурье по синусам, а также исследовать поведение частичных сумм ряда.
+
+\section*{Условие}
+
+Дана функция на отрезке $[0,3]$:
+
+\[
+f(x)=
+\begin{cases}
+x+1, & x \in [0,2),\\
+1, & x \in [2,3].
+\end{cases}
+\]
+
+Необходимо построить:
+\begin{enumerate}
+    \item общий тригонометрический ряд Фурье;
+    \item ряд Фурье по косинусам;
+    \item ряд Фурье по синусам;
+    \item графики частичных сумм для разных значений $n$.
+\end{enumerate}
+
+\section{Общий тригонометрический ряд Фурье}
+
+Рассмотрим функцию на отрезке $[0,3]$. Для построения общего тригонометрического ряда Фурье будем считать, что функция периодически продолжается с периодом $T = 3$.
+
+Общий вид ряда Фурье:
+
+\[
+f(x) \sim \frac{a_0}{2}
++ \sum_{n=1}^{\infty}
+\left(
+a_n \cos \frac{2\pi n x}{3}
++
+b_n \sin \frac{2\pi n x}{3}
+\right).
+\]
+
+Коэффициенты ряда находятся по формулам:
+
+\[
+a_0 = \frac{2}{3}\int_0^3 f(x)\,dx,
+\]
+
+\[
+a_n = \frac{2}{3}\int_0^3 f(x)\cos\frac{2\pi n x}{3}\,dx,
+\]
+
+\[
+b_n = \frac{2}{3}\int_0^3 f(x)\sin\frac{2\pi n x}{3}\,dx.
+\]
+
+Так как функция задана кусочно, интегралы разбиваются на два участка:
+
+\[
+a_0 = \frac{2}{3}
+\left(
+\int_0^2 (x+1)\,dx + \int_2^3 1\,dx
+\right).
+\]
+
+\[
+a_n = \frac{2}{3}
+\left(
+\int_0^2 (x+1)\cos\frac{2\pi n x}{3}\,dx
++
+\int_2^3 \cos\frac{2\pi n x}{3}\,dx
+\right).
+\]
+
+\[
+b_n = \frac{2}{3}
+\left(
+\int_0^2 (x+1)\sin\frac{2\pi n x}{3}\,dx
++
+\int_2^3 \sin\frac{2\pi n x}{3}\,dx
+\right).
+\]
+
+После вычисления интегралов получим:
+
+\[
+a_0 = \frac{10}{3}
+\]
+
+\[
+a_n =
+\frac{2\sin\frac{4\pi n}{3}}{\pi n}
++
+\frac{3\left(\cos\frac{4\pi n}{3}-1\right)}{2\pi^2 n^2},
+\qquad n\ge 1,
+\]
+
+\[
+b_n =
+-\frac{2\cos\frac{4\pi n}{3}}{\pi n}
++
+\frac{3\sin\frac{4\pi n}{3}}{2\pi^2 n^2},
+\qquad n\ge 1.
+\]
+
+Следовательно, общий ряд Фурье имеет вид:
+
+\[
+\begin{aligned}
+f(x) \sim \frac{5}{3}
+&+
+\sum_{n=1}^{\infty}
+\left(
+\frac{2\sin\frac{4\pi n}{3}}{\pi n}
++
+\frac{3\left(\cos\frac{4\pi n}{3}-1\right)}{2\pi^2 n^2}
+\right)
+\cos \frac{2\pi n x}{3}
+\\
+&+
+\sum_{n=1}^{\infty}
+\left(
+-\frac{2\cos\frac{4\pi n}{3}}{\pi n}
++
+\frac{3\sin\frac{4\pi n}{3}}{2\pi^2 n^2}
+\right)
+\sin \frac{2\pi n x}{3}.
+\end{aligned}
+\]
+
+\section{Сходимость общего ряда Фурье}
+
+По теореме Дирихле ряд Фурье сходится к значению функции в точках непрерывности.
+
+В точках разрыва ряд сходится к полусумме левого и правого пределов:
+
+\[
+S(x_0)=\frac{f(x_0-0)+f(x_0+0)}{2}.
+\]
+
+В данной функции разрыв имеется в точке $x=2$:
+
+\[
+f(2-0)=3,
+\qquad
+f(2+0)=1.
+\]
+
+Поэтому:
+
+\[
+S(2)=\frac{3+1}{2}=2.
+\]
+
+Так как продолжение периодическое с периодом $3$, такие же точки разрыва
+возникают при $x=2+3k$, $k\in\mathbb{Z}$. В остальных точках сумма ряда
+равна значению периодического продолжения исходной функции.
+
+\section{Ряд Фурье по косинусам}
+
+Для построения ряда Фурье по косинусам продолжим функцию чётным образом на отрезок $[-3,3]$:
+
+\[
+f(-x)=f(x).
+\]
+
+В этом случае ряд содержит только косинусы:
+
+\[
+f(x) \sim \frac{a_0}{2}
++
+\sum_{n=1}^{\infty}
+a_n \cos \frac{\pi n x}{3}.
+\]
+
+Коэффициенты находятся по формулам:
+
+\[
+a_0 = \frac{2}{3}\int_0^3 f(x)\,dx,
+\]
+
+\[
+a_n = \frac{2}{3}\int_0^3 f(x)\cos\frac{\pi n x}{3}\,dx.
+\]
+
+Подставим заданную функцию:
+
+\[
+a_0 = \frac{2}{3}
+\left(
+\int_0^2 (x+1)\,dx + \int_2^3 1\,dx
+\right).
+\]
+
+\[
+a_n = \frac{2}{3}
+\left(
+\int_0^2 (x+1)\cos\frac{\pi n x}{3}\,dx
++
+\int_2^3 \cos\frac{\pi n x}{3}\,dx
+\right).
+\]
+
+После вычисления:
+
+\[
+a_0 = \frac{10}{3}
+\]
+
+\[
+a_n =
+\frac{4\sin\frac{2\pi n}{3}}{\pi n}
++
+\frac{6\left(\cos\frac{2\pi n}{3}-1\right)}{\pi^2 n^2},
+\qquad n\ge 1.
+\]
+
+Тогда ряд Фурье по косинусам:
+
+\[
+f(x) \sim \frac{5}{3}
++
+\sum_{n=1}^{\infty}
+\left(
+\frac{4\sin\frac{2\pi n}{3}}{\pi n}
++
+\frac{6\left(\cos\frac{2\pi n}{3}-1\right)}{\pi^2 n^2}
+\right)
+\cos \frac{\pi n x}{3}.
+\]
+
+Сумма этого ряда равна чётному $6$-периодическому продолжению исходной
+функции во всех точках непрерывности. В точках разрыва $x=\pm2+6k$ сумма
+равна полусумме односторонних пределов, то есть $2$.
+
+\section{Ряд Фурье по синусам}
+
+Для построения ряда Фурье по синусам продолжим функцию нечётным образом:
+
+\[
+f(-x)=-f(x).
+\]
+
+В этом случае ряд содержит только синусы:
+
+\[
+f(x) \sim
+\sum_{n=1}^{\infty}
+b_n \sin \frac{\pi n x}{3}.
+\]
+
+Коэффициенты находятся по формуле:
+
+\[
+b_n = \frac{2}{3}\int_0^3 f(x)\sin\frac{\pi n x}{3}\,dx.
+\]
+
+Подставим заданную функцию:
+
+\[
+b_n = \frac{2}{3}
+\left(
+\int_0^2 (x+1)\sin\frac{\pi n x}{3}\,dx
++
+\int_2^3 \sin\frac{\pi n x}{3}\,dx
+\right).
+\]
+
+После вычисления:
+
+\[
+b_n =
+\frac{2\left(1+(-1)^{n+1}-2\cos\frac{2\pi n}{3}\right)}{\pi n}
++
+\frac{6\sin\frac{2\pi n}{3}}{\pi^2 n^2},
+\qquad n\ge 1.
+\]
+
+Тогда ряд Фурье по синусам:
+
+\[
+f(x) \sim
+\sum_{n=1}^{\infty}
+\left(
+\frac{2\left(1+(-1)^{n+1}-2\cos\frac{2\pi n}{3}\right)}{\pi n}
++
+\frac{6\sin\frac{2\pi n}{3}}{\pi^2 n^2}
+\right)
+\sin \frac{\pi n x}{3}.
+\]
+
+Сумма этого ряда равна нечётному $6$-периодическому продолжению исходной
+функции в точках непрерывности. В точках $x=0+3k$ сумма равна $0$, так как
+нечётное продолжение имеет скачок на концах отрезка.
+
+\section{Частичные суммы рядов}
+
+Частичная сумма общего ряда Фурье имеет вид:
+
+\[
+S_N^{(g)}(x)=\frac{a_0}{2}
++
+\sum_{n=1}^{N}
+\left(
+a_n \cos \frac{2\pi n x}{3}
++
+b_n \sin \frac{2\pi n x}{3}
+\right).
+\]
+
+Для ряда по косинусам:
+
+\[
+S_N^{(c)}(x)=\frac{a_0}{2}
++
+\sum_{n=1}^{N}
+a_n \cos \frac{\pi n x}{3}.
+\]
+
+Для ряда по синусам:
+
+\[
+S_N^{(s)}(x)=
+\sum_{n=1}^{N}
+b_n \sin \frac{\pi n x}{3}.
+\]
+
+Для анализа построим графики частичных сумм при:
+
+\[
+N=3,\qquad N=10,\qquad N=30.
+\]
+
+\subsection*{Общий ряд Фурье}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/general_N3.png}
+    \caption{Частичная сумма общего ряда Фурье при $N=3$}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/general_N10.png}
+    \caption{Частичная сумма общего ряда Фурье при $N=10$}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/general_N30.png}
+    \caption{Частичная сумма общего ряда Фурье при $N=30$}
+\end{figure}
+
+\subsection*{Ряд Фурье по косинусам}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/cosine_N3.png}
+    \caption{Частичная сумма ряда Фурье по косинусам при $N=3$}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/cosine_N10.png}
+    \caption{Частичная сумма ряда Фурье по косинусам при $N=10$}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/cosine_N30.png}
+    \caption{Частичная сумма ряда Фурье по косинусам при $N=30$}
+\end{figure}
+
+\subsection*{Ряд Фурье по синусам}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/sine_N3.png}
+    \caption{Частичная сумма ряда Фурье по синусам при $N=3$}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/sine_N10.png}
+    \caption{Частичная сумма ряда Фурье по синусам при $N=10$}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/sine_N30.png}
+    \caption{Частичная сумма ряда Фурье по синусам при $N=30$}
+\end{figure}
+
+\section{Анализ результатов}
+
+Из графиков видно, что при увеличении числа слагаемых частичная сумма ряда Фурье лучше приближает исходную функцию.
+
+В точках непрерывности ряд сходится к значениям функции. В точке разрыва $x=2$ ряд сходится не к значению функции, а к полусумме левого и правого пределов:
+
+\[
+S(2)=2.
+\]
+
+Также около точки разрыва наблюдаются колебания частичных сумм. Это явление называется эффектом Гиббса.
+
+\section*{Вывод}
+
+В ходе лабораторной работы были построены общий тригонометрический ряд Фурье, ряд Фурье по косинусам и ряд Фурье по синусам для заданной кусочной функции.
+
+Было показано, что ряд Фурье сходится к исходной функции в точках непрерывности и к полусумме пределов в точках разрыва. Также были построены графики частичных сумм, по которым видно улучшение приближения при увеличении числа слагаемых.
+
+\end{document}
